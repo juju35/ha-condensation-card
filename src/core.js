@@ -1,6 +1,7 @@
 export const VERSION = "__VERSION__";
 export const tag = "condensation-card";
 export const fields = [
+  ["language", "language", "language"],
   ["rooms", "rooms_list", "object"],
   [
     "outside_humidity",

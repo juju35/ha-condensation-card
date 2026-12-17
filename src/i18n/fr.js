@@ -30,5 +30,6 @@ export default {
   "measured_surface_preferred": "Surface mesurée (prioritaire)",
   "outdoor_temperature": "Température extérieure",
   "surface_factor_0_1": "Facteur thermique (0–1)",
-  "title": "Titre"
+  "title": "Titre",
+  "language": "Langue"
 };

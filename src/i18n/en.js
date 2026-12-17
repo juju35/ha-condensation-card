@@ -30,5 +30,6 @@ export default {
   "measured_surface_preferred": "Measured surface (preferred)",
   "outdoor_temperature": "Outdoor temperature",
   "surface_factor_0_1": "Surface factor (0–1)",
-  "title": "Title"
+  "title": "Title",
+  "language": "Language"
 };
