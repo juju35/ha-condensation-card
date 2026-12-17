@@ -1,6 +1,6 @@
 {
   "name": "ha-condensation-card",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Compare indoor dew point with a measured or estimated window temperature.",
   "private": true,
   "type": "module",
