@@ -153,20 +153,62 @@ class Card extends HTMLElement {
       ];
     }
 
-    const html = `<ha-card><style>
- :host{display:block}article{padding:18px;color:var(--primary-text-color);font:14px/1.45 var(--primary-font-family,sans-serif);--accent:${color}}
- h2{font-size:17px;font-weight:550;margin:0 0 12px}
- section{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--accent) 11%,transparent);border-radius:16px;padding:14px;overflow-wrap:anywhere}
- svg{width:32%;max-width:145px;flex-shrink:0;color:var(--accent)}
- strong{font-size:clamp(19px,4vw,25px);line-height:1.15;display:block;margin-bottom:6px}
- small{font-size:13px}p{display:flex;justify-content:space-between;gap:12px;margin:12px 0 0;overflow-wrap:anywhere}b{text-align:right;font-weight:550}
- meter{width:100%;height:12px;margin-top:8px;accent-color:var(--accent)}
- button{font:inherit;border:0;border-radius:20px;padding:9px 16px;margin-top:14px;color:var(--text-primary-color,white);background:var(--primary-color);cursor:pointer}
- </style><article><h2>${esc(title)}</h2><section>
- <svg aria-hidden="true" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="17" y="6" width="86" height="84" rx="6"/><path d="M60 7v82M18 45h84M8 92h104M27 32l14-14M76 32l14-14"/><g fill="currentColor" opacity="${0.18 + progress * 0.82}"><path d="M40 53q-20 27 0 27t0-27M82 54q-14 21 0 21t0-21"/></g></svg>
- <div><strong>${esc(headline)}</strong><small>${esc(note)}</small></div></section>
- ${rows.map(([k, v]) => `<p><span>${esc(k)}</span><b>${esc(v)}</b></p>`).join("")}
- ${action}</article></ha-card>`;
+    const night =
+      h.themes?.darkMode ?? matchMedia("(prefers-color-scheme: dark)").matches;
+    const status = x ? headline : t("Indisponible", "Unavailable");
+    const subtitle = x
+      ? fmt(read("humidity")) + " % · " + fmt(degrees("temperature")) + " °C"
+      : headline;
+    const html = `<ha-card style="--c:${x ? color : "var(--secondary-text-color,#808890)"}"><style>
+    :host{display:block;min-width:0}
+    ha-card{display:block;overflow:hidden;container-type:inline-size;color:var(--primary-text-color,#212121);background:var(--card-background-color,#fff);border-radius:var(--ha-card-border-radius,12px);--ink:color-mix(in srgb,var(--c) 70%,var(--primary-text-color,#212121));--wash:color-mix(in srgb,var(--c) 15%,var(--card-background-color,#fff));--muted:var(--secondary-text-color,#727272)}
+    .hdr{position:relative;height:90px;overflow:hidden;background:linear-gradient(#ecf6fc,#dae8ee)}
+    .night{background:linear-gradient(#26323c,#18242c)}
+    .ground{position:absolute;inset:auto 0 0;height:7px;background:#b48b69}
+    .night .ground{filter:brightness(.58)}
+    .scene{position:absolute;width:106px;right:10px;bottom:7px}
+    .night .scene{filter:brightness(.8)}
+    .head{position:absolute;left:14px;right:125px;top:14px;display:flex;align-items:flex-start;gap:12px}
+    .badge-icon{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--wash);color:var(--ink)}
+    .titles{min-width:0;flex:1}
+    .name,.sub,.pill{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .name{font-size:16px;font-weight:700;line-height:20px}
+    .sub{font-size:12px;line-height:19px;color:var(--muted)}
+    .pill{box-sizing:border-box;max-width:100%;width:fit-content;padding:3px 9px;border-radius:20px;color:var(--ink);background:var(--wash);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);font-size:12px;font-weight:600;line-height:16px}
+    .pill:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+    .body{padding:12px 14px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-wrap:anywhere}
+    .tile{background:var(--secondary-background-color,rgba(127,127,127,.13));padding:10px 12px;border-radius:10px;font-size:11px;line-height:14px;font-weight:600;color:var(--muted)}
+    .tile b{display:block;color:var(--primary-text-color,#212121);font-size:18px;line-height:23px;margin-top:1px}
+    .tile:last-of-type:nth-of-type(odd),footer,button{grid-column:1/-1}
+    footer{font-size:12px;line-height:17px;color:var(--muted);padding-top:2px}
+    button{min-height:32px;border:1px solid color-mix(in srgb,var(--c) 75%,transparent);border-radius:18px;background:color-mix(in srgb,var(--c) 9%,transparent);color:var(--ink);font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+    button:focus-visible{outline:2px solid var(--primary-color,var(--c));outline-offset:2px}
+    @container (min-width:435px){.pill{position:absolute;right:0;top:0;max-width:46%}.name{max-width:54%}}
+    @container (max-width:365px){.badge-icon{display:none}.scene{width:86px}.head{right:102px}}
+    @container (max-width:280px){.head{right:14px}.scene{opacity:.18}.tile{grid-column:1/-1}}
+    @media(prefers-reduced-motion:no-preference){.fabric{transform-origin:50px 31px;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{to{transform:skewX(5deg)}}}
+    </style>
+    <div class="hdr ${night ? "night" : ""}"><div class="ground"></div>
+    <svg aria-hidden="true" class="scene" viewBox="0 0 106 80"><rect x="11" y="5" width="84" height="71" rx="2" fill="#fcfcfa" stroke="#a2bdc7"/><path fill="#abd8ed" d="M15 9h76v62H15z"/><path fill="#88b8c2" d="M15 58Q38 44 59 57T91 49v22H15Z"/><path stroke="#fff" opacity=".6" stroke-width="4" d="M22 33l17-17M62 36l18-18"/>
+<g fill="#478fbe" opacity="${0.1 + 0.85 * progress}">${[
+      [25, 42],
+      [42, 27],
+      [72, 45],
+      [82, 21],
+      [38, 54],
+      [62, 17],
+      [83, 59],
+    ]
+      .map(
+        ([a, b]) =>
+          `<path transform="translate(${a} ${b})" d="M0 -6Q-8 5 0 5T0-6"/>`,
+      )
+      .join(
+        "",
+      )}</g><path stroke="#fff" stroke-width="4" d="M53 7v65M14 39h78"/><rect x="6" y="74" width="94" height="5" rx="2" fill="#faf7ef" stroke="#b79b80"/></svg>
+    <div class="head"><div class="badge-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2Q-2 21 12 21T12 2Z"/></svg></div>
+    <div class="titles"><div class="name" title="${esc(title)}">${esc(title)}</div><div class="sub">${esc(subtitle)}</div><div class="pill">${esc(status)}</div></div></div></div>
+    <div class="body">${rows.map(([k, v]) => `<div class="tile">${esc(k)}<b>${esc(v)}</b></div>`).join("")}<footer>${esc(note)}</footer>${action}</div></ha-card>`;
     if (this.previous !== html) {
       this.shadowRoot.innerHTML = html;
       this.previous = html;
