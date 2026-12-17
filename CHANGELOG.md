@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 - 2026-12-17
+
+### Fixes
+
+- The 24-hour warning describes past exposure. The current surface margin and current humidity determine the advice. A room that has dried out can retain the historical warning without a recommendation to dehumidify.
+
 ## 1.0.0 - 2026-12-17
 
 ### Fixes

@@ -130,7 +130,7 @@ export class Card extends HTMLElement {
         const damp = exposure.wet >= numeric(r.humid_hours);
         const adviceKey = advice(
           result,
-          damp,
+          value("humidity") >= numeric(r.humid_limit),
           deg("outside"),
           value("outside_humidity"),
         );

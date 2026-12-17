@@ -150,6 +150,8 @@ Rooms inherit top-level settings. Measured glass temperature wins, then optional
 
 Recorder history is requested in one batch every five minutes. The bar shows hours above the threshold over the last 24 h. Missing readings reduce coverage. Six cumulative hours by default trigger a dampness indicator. These adjustable thresholds describe recent observations.
 
+The 24-hour warning describes past exposure. The current surface margin and current humidity determine the advice. A room that has dried out can retain the historical warning without a recommendation to dehumidify.
+
 ## Development
 
 ```bash
