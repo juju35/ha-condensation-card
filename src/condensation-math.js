@@ -40,9 +40,9 @@ export function humidTime(samples, now, limit) {
   });
   return { wet: wet / 3600000, known: known / 3600000 };
 }
-export function advice(x, wet, outside, outRH) {
+export function advice(x, humidNow, outside, outRH) {
   if (!x) return "missing";
-  if (!x.risk && !wet) return "stable";
+  if (!x.risk && !humidNow) return "stable";
   const outdoor = calculate(outside, outRH, 0, 0, 1);
   if (outdoor && outdoor.dew < x.dew - 1) return "air";
   return x.risk === 2 ? "warm" : "dry";
