@@ -9,3 +9,8 @@ export const shots = [
     dark: true,
   },
 ];
+
+export const gifs = [
+  { type: "condensation-card", width: 460, file: "condensation", dark: false, scene: true },
+  { type: "condensation-card", width: 460, file: "condensation-dark", dark: true, scene: true },
+];

@@ -136,6 +136,12 @@ rooms:
 | <img src="https://raw.githubusercontent.com/juju35/ha-condensation-card/main/screenshots/card.png" alt="Condensation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-condensation-card/main/screenshots/card-dark.png" alt="Condensation, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-condensation-card/main/screenshots/card-narrow.png" alt="Condensation narrow" width="280"> | <img src="https://raw.githubusercontent.com/juju35/ha-condensation-card/main/screenshots/card-narrow-dark.png" alt="Condensation narrow, dark" width="280"> |
 
+### Animations
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-condensation-card/main/screenshots/condensation.gif" alt="Condensation animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-condensation-card/main/screenshots/condensation-dark.gif" alt="Condensation animated, dark" width="400"> |
+
 ## How it works
 
 Set `surface` to a glass temperature sensor for better accuracy. Otherwise the estimate is outdoor temperature plus `factor` times the indoor–outdoor difference. Calibrate this approximate factor (0–1) against a measured surface. Inputs in °F are converted to °C. Humidity must be in percent.

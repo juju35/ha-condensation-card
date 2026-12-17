@@ -26,7 +26,7 @@ export const styles = () => `
     @container (min-width:435px){.pill{position:absolute;right:0;top:0;max-width:46%}.name{max-width:54%}}
     @container (max-width:365px){.badge-icon{display:none}.scene{width:86px}.head{right:102px}}
     @container (max-width:280px){.head{right:14px}.scene{opacity:.18}.tile{grid-column:1/-1}}
-    @media(prefers-reduced-motion:no-preference){.cc-drop{animation:cc-drip 2s ease-in infinite}.cc-drop.d2{animation-delay:.65s}.cc-drop.d3{animation-delay:1.3s}.cc-mist{animation:cc-fog 2s ease-in-out infinite}.cc-sheen{animation:cc-shine 2.4s ease-in-out infinite}@keyframes cc-drip{0%{opacity:0;transform:translateY(-2px)}35%{opacity:1}100%{opacity:0;transform:translateY(8px)}}@keyframes cc-fog{0%,100%{opacity:.45;transform:translateX(-3px)}50%{opacity:.95;transform:translateX(3px)}}@keyframes cc-shine{0%,100%{opacity:.35}50%{opacity:.8}}}
+    @media(prefers-reduced-motion:no-preference){.cc-drop{animation:cc-drip 2s ease-in infinite}.cc-drop.d2{animation-delay:.65s}.cc-drop.d3{animation-delay:1.3s}.cc-mist{animation:cc-fog 2s ease-in-out infinite}.cc-sheen{animation:cc-shine 2s ease-in-out infinite}@keyframes cc-drip{0%{opacity:0;transform:translateY(-2px)}35%{opacity:1}100%{opacity:0;transform:translateY(8px)}}@keyframes cc-fog{0%,100%{opacity:.45;transform:translateX(-3px)}50%{opacity:.95;transform:translateX(3px)}}@keyframes cc-shine{0%,100%{opacity:.35}50%{opacity:.8}}}
     .panel,details{grid-column:1/-1;min-width:0;background:var(--secondary-background-color,rgba(127,127,127,.13));padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.45}
     .line{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-wrap:wrap}
     .line+ .line{margin-top:5px}
