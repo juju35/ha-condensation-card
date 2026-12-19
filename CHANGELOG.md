@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-19
+
+### Features
+
+- Illustrated header reworked: papered wall with window light spill and drifting vapour, a curtained window with outdoor view (sun or moon), fog that thickens with the risk, more droplets sliding down with streaks, mould spots at high risk, a potted plant on the sill and a wooden floor bar.
+- Header animations loop seamlessly over 4 s (negative delays, periods dividing 4 s); README GIFs now cover the full loop.
+
 ## 1.0.1 - 2026-12-17
 
 ### Fixes

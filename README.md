@@ -131,7 +131,7 @@ rooms:
 
 | State | Light | Dark |
 |---|---|---|
-| High condensation risk — trickling glass droplets, drifting mist and sheen sweep | <img src="https://raw.githubusercontent.com/juju35/ha-condensation-card/main/screenshots/condensation.gif" alt="Condensation animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-condensation-card/main/screenshots/condensation-dark.gif" alt="Condensation animated, dark" width="400"> |
+| High condensation risk — droplets sliding down with streaks, thickening fog, rising vapour, swaying plant and pulsing mould spots | <img src="https://raw.githubusercontent.com/juju35/ha-condensation-card/main/screenshots/condensation.gif" alt="Condensation animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-condensation-card/main/screenshots/condensation-dark.gif" alt="Condensation animated, dark" width="400"> |
 
 ### Condensation
 
