@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-condensation-card/main/images/icon.svg" alt="Condensation Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-condensation-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Rank rooms by surface temperature margin above the dew point with an illustrated Lovelace card for Home Assistant. Compare measured glass temperatures with glazing estimates when no probe is available. Review 24-hour humidity exposure and outdoor drying conditions.
 
 Start with room temperature, relative humidity and an outdoor thermometer. Add a glass temperature probe to replace the estimate, or configure several rooms to see which window needs attention first.
