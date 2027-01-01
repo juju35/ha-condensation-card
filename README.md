@@ -127,6 +127,7 @@ rooms:
 | `humid_limit` | 70 | Relative humidity threshold (%) |
 | `humid_hours` | 6 | Cumulative exposure alert (hours) |
 | `language` | Auto | Override the Home Assistant language. See [Translations](#translations). |
+| `animations` | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 
 ## Screenshots
 

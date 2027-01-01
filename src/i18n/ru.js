@@ -31,5 +31,6 @@ export default {
   "outdoor_temperature": "Температура на улице",
   "surface_factor_0_1": "Коэффициент поверхности (0–1)",
   "title": "Заголовок",
+  "animations": "Анимации",
   "language": "Язык"
 };

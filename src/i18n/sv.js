@@ -31,5 +31,6 @@ export default {
   "outdoor_temperature": "Utetemperatur",
   "surface_factor_0_1": "Ytfaktor (0–1)",
   "title": "Rubrik",
+  "animations": "Animationer",
   "language": "Språk"
 };

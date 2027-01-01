@@ -31,5 +31,6 @@ export default {
   "outdoor_temperature": "Temperatură exterioară",
   "surface_factor_0_1": "Factor de suprafață (0–1)",
   "title": "Titlu",
+  "animations": "Animații",
   "language": "Limbă"
 };

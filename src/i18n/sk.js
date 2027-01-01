@@ -31,5 +31,6 @@ export default {
   "outdoor_temperature": "Vonkajšia teplota",
   "surface_factor_0_1": "Faktor povrchu (0–1)",
   "title": "Názov",
+  "animations": "Animácie",
   "language": "Jazyk"
 };
