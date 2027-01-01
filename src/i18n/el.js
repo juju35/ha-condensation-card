@@ -31,5 +31,6 @@ export default {
   "outdoor_temperature": "Εξωτερική θερμοκρασία",
   "surface_factor_0_1": "Συντελεστής επιφάνειας (0–1)",
   "title": "Τίτλος",
+  "animations": "Κινούμενα σχέδια",
   "language": "Γλώσσα"
 };

@@ -31,5 +31,6 @@ export default {
   "outdoor_temperature": "Āra temperatūra",
   "surface_factor_0_1": "Virsmas koeficients (0–1)",
   "title": "Virsraksts",
+  "animations": "Animācijas",
   "language": "Valoda"
 };

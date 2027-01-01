@@ -31,5 +31,6 @@ export default {
   "outdoor_temperature": "Udetemperatur",
   "surface_factor_0_1": "Overfladefaktor (0–1)",
   "title": "Titel",
+  "animations": "Animationer",
   "language": "Sprog"
 };

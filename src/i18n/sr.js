@@ -31,5 +31,6 @@ export default {
   "outdoor_temperature": "Спољна температура",
   "surface_factor_0_1": "Фактор површине (0–1)",
   "title": "Наслов",
+  "animations": "Анимације",
   "language": "Језик"
 };

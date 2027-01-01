@@ -31,5 +31,6 @@ export default {
   "outdoor_temperature": "Kültéri hőmérséklet",
   "surface_factor_0_1": "Felületi tényező (0–1)",
   "title": "Cím",
+  "animations": "Animációk",
   "language": "Nyelv"
 };
